@@ -1,0 +1,19 @@
+{
+  "name": "RailGaadi — Real-Time Railway Companion",
+  "short_name": "RailGaadi",
+  "description": "Immersive real-time railway companion with 3D maps, live GPS train tracking, weather intelligence, and elevation profiles.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "orientation": "portrait",
+  "categories": ["travel", "navigation", "utilities"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
