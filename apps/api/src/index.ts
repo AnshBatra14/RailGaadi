@@ -16,8 +16,9 @@ import favouritesRouter from './routes/favourites.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
-const allowedOrigins = process.env.CORS_ORIGIN
-  ? process.env.CORS_ORIGIN.split(',').map(o => o.trim()).filter(Boolean)
+const rawCorsOrigin = (process.env.CORS_ORIGIN || '').trim();
+const allowedOrigins = rawCorsOrigin && rawCorsOrigin !== '*'
+  ? rawCorsOrigin.split(',').map(o => o.trim()).filter(Boolean)
   : null;
 
 app.set('trust proxy', 1);
