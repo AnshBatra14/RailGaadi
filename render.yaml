@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: railgaadi-api
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm --prefix apps/api run build
+    startCommand: npm --prefix apps/api run start
+    healthCheckPath: /api/health
+    envVars:
+      - key: RAILRADAR_API_KEY
+        sync: false
+      - key: OPENTOPOGRAPHY_API_KEY
+        sync: false
+      - key: OPENWEATHER_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false

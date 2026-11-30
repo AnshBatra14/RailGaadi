@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Search, ArrowRight, Sparkles, History, Train, TrendingUp, Clock, Zap, MapPin } from 'lucide-react';
-import type { TrainSearchResult } from '../services/api';
+import { fetchTrainStatus, type TrainSearchResult } from '../services/api';
 
 // Popular/notable Indian trains for quick access
 const POPULAR_TRAINS = [
@@ -50,8 +50,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         const subset = POPULAR_TRAINS.slice(0, 3);
         const statusResults = await Promise.allSettled(
           subset.map(t =>
-            fetch(`http://localhost:3001/api/v1/trains/${t.id}/status`)
-              .then(r => r.json())
+            fetchTrainStatus(t.id)
               .then(data => ({ id: t.id, state: data.status?.state || 'ON TIME', delay: data.status?.delayMinutes || 0 }))
           )
         );

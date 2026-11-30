@@ -16,8 +16,12 @@ import favouritesRouter from './routes/favourites.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',').map(o => o.trim()).filter(Boolean)
+  : null;
 
-app.use(cors());
+app.set('trust proxy', 1);
+app.use(cors(allowedOrigins && allowedOrigins.length > 0 ? { origin: allowedOrigins } : undefined));
 app.use(express.json());
 
 // Request logging middleware
@@ -26,7 +30,11 @@ app.use((req, res, next) => {
   next();
 });
 
-// Health check
+// Root & Health check
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', service: 'RailGaadi Backend API', health: '/api/health' });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', service: 'RailGaadi Backend API', timestamp: new Date().toISOString() });
 });
